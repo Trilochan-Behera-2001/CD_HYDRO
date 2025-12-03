@@ -1,0 +1,259 @@
+/* ManagementPage.css */
+
+.management_page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: url(../../assets/manageBg.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header */
+.page-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 10;
+}
+
+.page-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  font-size: 1.25rem;
+  color: #94a3b8;
+  margin-bottom: 0;
+}
+
+/* Management Cards */
+.management-card {
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transform: scale(1);
+  transition: all 0.5s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  border-top: 2px solid #fff;
+}
+.management-card:after {
+  content: "";
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  height: 120px;
+  width: 120px;
+  border-radius: 50%;
+  opacity: 0.6;
+  background: linear-gradient(#530d7f, #421898);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.management-card.hovered {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Card Shine Effect */
+.card-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.management-card.hovered .card-shine {
+  opacity: 1;
+}
+
+/* Card Content */
+.card-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  z-index: 2;
+}
+
+/* Card Icon */
+.card-icon {
+  transition: all 0.5s ease;
+}
+
+.card-icon img {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  filter: invert(1);
+}
+
+/* Card Text */
+.card-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.card-subtitle {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.card-description {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: all 0.5s ease;
+}
+
+.management-card.hovered .card-description {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Arrow */
+.card-arrow {
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  transform: translateX(-1rem);
+  transition: all 0.5s ease;
+}
+
+.management-card.hovered .card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .page-subtitle {
+    font-size: 1rem;
+  }
+
+  .management-card {
+    height: 18rem;
+  }
+
+  .card-title {
+    font-size: 2rem;
+  }
+
+  .card-icon img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .management_page {
+    padding: 2rem 1rem;
+  }
+
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .management-card {
+    height: 16rem;
+  }
+}
+.management_page {
+  position: relative; 
+}
+
+.management-logout-btn {
+  position: absolute;       
+  top: 20px;                
+  right: 30px;              
+  padding: 10px 12px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  z-index: 999;             
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.management-logout-btn:hover,
+.management-logout-btn:focus {
+  background: rgba(255, 53, 53, 0.95);
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(255, 53, 53, 0.28);
+  outline: none;
+}
+
+/* Icon */
+.management-logout-btn .icon-logout {
+  font-size: 20px;
+  color: #fff;
+  transition: transform 0.3s ease;
+}
+
+.management-logout-btn:hover .icon-logout {
+  transform: rotate(180deg);
+}
+
+/* Optional subtle label on hover */
+.management-logout-btn::after {
+  content: "Logout";
+  position: absolute;
+  right: 58px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, right 0.2s ease;
+}
+
+.management-logout-btn:hover::after,
+.management-logout-btn:focus::after {
+  opacity: 1;
+  right: 70px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .management-logout-btn {
+    top: 12px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+  }
+  .management-logout-btn::after { display: none; }
+}

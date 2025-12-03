@@ -1,0 +1,179 @@
+.dms-page {
+  background: #f4f6f9;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* main white shell */
+.dms-shell {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  position: relative;
+}
+
+/* outer subtle stroke */
+.dms-shell::after {
+  content: "";
+  position: absolute;
+  left: -6px; top: -6px; right: -6px; bottom: -6px;
+  border-radius: 20px;
+  box-shadow: 0 0 0 2px rgba(201, 110, 54, 0.9) inset;
+  opacity: 0.10;
+  pointer-events: none;
+}
+
+/* two column layout with left stacked cards and right bookmark */
+.left-right-layout {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+/* left column holds stacked panel cards */
+.left-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+/* right column */
+.right-column {
+  width: 320px;
+}
+
+/* panel cards */
+.panel-card {
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+  background: linear-gradient(180deg, #fff, #fbfcfe);
+}
+
+/* create card specifics (bigger header feel) */
+.create-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* folder-list card specifics */
+.folderlist-card {
+  display: block;
+}
+
+/* folder-grid wrapper - protects from squeezing and allow scroll */
+.folder-grid-wrap {
+  max-height: 520px; /* keeps long lists scrollable */
+  overflow: auto;
+  padding-right: 6px; /* space for scrollbar */
+}
+
+/* file/folder card style */
+.file-card {
+  padding: 12px;
+  border-radius: 10px !important;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  background: linear-gradient(180deg, rgba(249,250,253,1), rgba(244,246,253,1));
+  box-shadow: 0 6px 12px rgba(149,157,165,0.06);
+  min-height: 120px;          /* increased min height to avoid squeeze */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  word-break: break-word;     /* prevents overflow */
+}
+
+/* prevent title wrap from shrinking card */
+.file-name {
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+/* card top row */
+.card-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* file icon */
+.file-icon {
+  font-size: 36px;
+  color: #1565c0;
+  background: rgba(21,101,192,0.06);
+  padding: 8px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* meta */
+.file-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #2f3a46;
+}
+
+.meta-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+/* more-dot style */
+.more-dot {
+  background: #ffd54f;
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: #3b3b3b;
+}
+
+/* bookmark card specifics */
+.bookmark-card {
+  height: 100%;
+}
+
+/* modal */
+.modal-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 22px;
+  width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+}
+
+/* Drawer paper override (if you still use Drawer) */
+.MuiDrawer-paper {
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* Responsive: stack the layout on small screens */
+@media (max-width: 1000px) {
+  .left-right-layout {
+    flex-direction: column;
+  }
+  .right-column {
+    width: 100%;
+  }
+  .folder-grid-wrap {
+    max-height: 360px;
+  }
+}
